@@ -1,0 +1,5 @@
+,total_demand_kW,total_demand_kW,total_demand_kW,total_demand_kW,battery_discharge_power_kW,battery_discharge_power_kW,battery_discharge_power_kW,battery_discharge_power_kW,battery_soc_kWh,battery_soc_kWh,battery_soc_kWh,battery_soc_kWh,grid_import_kW,grid_import_kW,grid_import_kW,grid_import_kW
+,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std
+operating_mode,,,,,,,,,,,,,,,,
+Active Discharge,41,0.6077,0.4955,0.4968,41,0.5202,0.4344,0.3811,41,2.4952,2.254,1.6048,41,0.0294,0.0,0.132
+Standby / Charge,991,0.6624,0.4779,0.8409,991,0.0,0.0,0.0,991,0.4572,0.458,0.1256,991,0.6249,0.4384,0.8462

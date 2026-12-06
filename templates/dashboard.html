@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <h2>GRD-04 Protected Research Dashboard</h2>
+            <p>User: <b>{{ current_user.email }}</b> | Subset: <b>House 1 Weekday Peak (17:00–22:00)</b> | Cleaned Rows: <b>{{ summary.final_rows }}</b> | Pipeline Time: <b>{{ summary.runtime_sec }}s</b></p>
+        </div>
+        <form method="POST" action="{{ url_for('run_pipeline_route') }}">
+            {{ logout_form.hidden_tag() }}
+            <button type="submit" class="btn">Refresh / Re-Run Pipeline</button>
+        </form>
+    </div>
+    <div class="grid-2">
+        {% for row in stats_rows %}
+        <div class="stat-card">
+            <h4>{{ row.Variable }}</h4>
+            <p>Mean: <b>{{ row.Mean }}</b> | Median: <b>{{ row.Median }}</b><br>
+               Sample SD: <b>{{ row.Sample_SD }}</b> | Variance: <b>{{ row.Variance }}</b><br>
+               IQR: <b>{{ row.IQR }}</b> | Skewness: <b>{{ row.Skewness }}</b> | IQR Outliers: <b>{{ row.Outliers_IQR }}</b></p>
+        </div>
+        {% endfor %}
+    </div>
+    <p style="margin-top:12px;"><b>Pearson Correlation (Total Demand vs. Battery Discharge Power):</b> r = <b>{{ summary.pearson_r }}</b> (p = {{ summary.pearson_p }})</p>
+</div>
+
+<div class="card">
+    <h3>Static Engineering Visualizations (Protected PNG Routes)</h3>
+    <div class="grid-2">
+        <div>
+            <h4>1. Total Demand vs. Battery Discharge Power</h4>
+            <img class="chart" src="{{ url_for('protected_output', folder='static', filename='fig1_scatter.png') }}">
+            <p>Compares household demand (kW) against battery discharge output (kW) across operating modes.</p>
+        </div>
+        <div>
+            <h4>2. Household Demand by Battery Operating Mode</h4>
+            <img class="chart" src="{{ url_for('protected_output', folder='static', filename='fig2_boxplot.png') }}">
+            <p>Compares demand spread, median, and IQR outliers during Active Discharge vs. Standby/Charge.</p>
+        </div>
+        <div>
+            <h4>3. Distribution of Battery State of Charge (SoC)</h4>
+            <img class="chart" src="{{ url_for('protected_output', folder='static', filename='fig3_hist.png') }}">
+            <p>Shows battery energy reserve distribution (kWh) across weekday evening peak intervals.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Interactive Data Animations (Play / Pause Controls)</h3>
+    <h4>Animation 1: Hourly Peak-Window Demand vs. Battery Discharge (Frame = Hour of Day 17–22)</h4>
+    <iframe src="{{ url_for('protected_output', folder='animations', filename='anim1_hourly.html') }}" width="100%" height="460" frameborder="0"></iframe>
+    <h4>Animation 2: Battery SoC (kWh) Across Operating Modes (Frame = Operating Mode)</h4>
+    <iframe src="{{ url_for('protected_output', folder='animations', filename='anim2_modes.html') }}" width="100%" height="460" frameborder="0"></iframe>
+</div>
+{% endblock %}

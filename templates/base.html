@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}GRD-04 Peak Shaving Telemetry{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Smart Grid Peak Shaving Analytics — Jorge Sadia (TUPM-26-1950)</h1>
+    <span class="badge">Topic ID: GRD-04</span>
+</header>
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">Methodology</a>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}">Research Dashboard</a>
+        <a href="{{ url_for('dataset_view') }}">Dataset & Stats</a>
+        <form method="POST" action="{{ url_for('logout') }}" style="display:inline; margin-left:auto;">
+            {{ logout_form.hidden_tag() }}
+            <button type="submit" class="btn">Sign Out</button>
+        </form>
+    {% else %}
+        <a href="{{ url_for('login') }}" style="margin-left:auto;">Sign In</a>
+        <a href="{{ url_for('register') }}">Sign Up</a>
+    {% endif %}
+</nav>
+<main>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}<div class="flash">{{ msg }}</div>{% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>TUP Manila ECE | Computer Programming 1 Final Project | Topic GRD-04</footer>
+</body>
+</html>

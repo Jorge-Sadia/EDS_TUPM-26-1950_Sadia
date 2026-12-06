@@ -1,0 +1,5 @@
+Variable,Count,Mean,Median,Sample_SD,Variance,IQR,Skewness,Outliers_IQR
+Total Demand (kW),1032,0.6602,0.479,0.8298,0.6886,0.1988,5.0314,77
+Battery Discharge Power (kW),1032,0.0207,0.0,0.1264,0.016,0.0,9.8638,41
+Battery SoC (kWh),1032,0.5381,0.458,0.5231,0.2737,0.0288,6.5868,120
+Grid Import Power (kW),1032,0.6013,0.4309,0.8377,0.7018,0.2059,4.9913,112

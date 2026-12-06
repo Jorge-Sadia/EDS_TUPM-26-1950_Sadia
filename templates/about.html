@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>About & Research Methodology (GRD-04)</h2>
+    <p><b>Dataset Source:</b> Home Energy Management System (HEMS) 15-minute smart-grid telemetry (Kaggle / UCI).</p>
+    <p><b>Approved Unique Filter:</b> Filtered to <code>house_id == 1</code> during weekday peak-tariff hours (<code>hour_of_day</code> 17 to 22, <code>is_weekend == 0</code>).</p>
+    <p><b>Limitations:</b> Observational telemetry evaluates measured battery discharge relative to household demand; claiming feeder-level peak reduction requires transformer baseline measurements.</p>
+</div>
+{% endblock %}

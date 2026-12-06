@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Dataset Cleaning Summary & Group Comparison (GRD-04)</h2>
+    <p><b>Raw Rows:</b> {{ summary.raw_rows }} &rarr; <b>Filtered Subset:</b> {{ summary.filtered_rows }} &rarr; <b>Final Cleaned Rows:</b> {{ summary.final_rows }} (Missing removed: {{ summary.missing_dropped }}, Duplicates removed: {{ summary.dups_dropped }})</p>
+    <h3>Statistical Summary Table (NumPy Sample ddof=1)</h3>
+    {{ stats_table|safe }}
+    <h3>Comparison Group Statistics (Active Discharge vs. Standby/Charge Mode)</h3>
+    {{ group_table|safe }}
+    <h3>Cleaned Dataset Preview (First 15 Rows)</h3>
+    {{ preview_table|safe }}
+</div>
+{% endblock %}

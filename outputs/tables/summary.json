@@ -1,0 +1,10 @@
+{
+  "raw_rows": 145384,
+  "filtered_rows": 1032,
+  "final_rows": 1032,
+  "missing_dropped": 0,
+  "dups_dropped": 0,
+  "pearson_r": 0.0584,
+  "pearson_p": 0.060761,
+  "runtime_sec": 1.387
+}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-box" style="text-align:center;">
+    <h2>Signed Out Successfully</h2>
+    <p>Your authenticated session has been securely terminated.</p>
+    <a class="btn" href="{{ url_for('login') }}">Return to Sign In</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-box">
+    <h2>Create Researcher Account</h2>
+    <p>Animated Sign Up — Register to access GRD-04 telemetry analytics.</p>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <label>{{ form.email.label }}</label>{{ form.email(placeholder="student@tup.edu.ph") }}
+        <label>{{ form.password.label }}</label>{{ form.password(placeholder="Minimum 6 characters") }}
+        <label>{{ form.confirm_password.label }}</label>{{ form.confirm_password(placeholder="Re-enter password") }}
+        {{ form.submit(class_="btn") }}
+    </form>
+</div>
+{% endblock %}

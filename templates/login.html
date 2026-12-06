@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-box">
+    <h2>Researcher Sign In</h2>
+    <p>Animated Sign In — Authenticate to open the protected dashboard.</p>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <label>{{ form.email.label }}</label>{{ form.email(placeholder="Enter registered email") }}
+        <label>{{ form.password.label }}</label>{{ form.password(placeholder="Enter password") }}
+        {{ form.submit(class_="btn") }}
+    </form>
+</div>
+{% endblock %}

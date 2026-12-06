@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Peak Shaving Discharge Analytics in Residential Smart Grids (GRD-04)</h2>
+    <p><b>Engineering Problem:</b> Evening peak household electricity demand increases grid import stress and time-of-use (ToU) energy costs.</p>
+    <p><b>Application Purpose:</b> This Flask analytics platform processes 15-minute Home Energy Management System (HEMS) telemetry to analyze battery discharging and state-of-charge behavior relative to household demand.</p>
+    {% if not current_user.is_authenticated %}
+        <p><a class="btn" href="{{ url_for('register') }}">Create Account</a> &nbsp; <a class="btn" href="{{ url_for('login') }}">Sign In to Dashboard</a></p>
+    {% else %}
+        <p><a class="btn" href="{{ url_for('dashboard') }}">Open Protected Research Dashboard</a></p>
+    {% endif %}
+</div>
+{% endblock %}
